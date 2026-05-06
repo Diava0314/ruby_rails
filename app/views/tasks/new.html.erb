@@ -1,0 +1,14 @@
+<div class="main-container">
+     <h1 class="title">Crear Nueva Tarea</h1>
+
+     <%= form_with model: Task.new do |form| %>
+     <div>
+          <%= form.label :name, "Nombre de la tarea" %><br>
+          <%=  form.text_field :name, class: "form-input" %>
+     </div>
+     <br>
+     <div>
+          <%= form.submit "Guardar Tarea", class: "btn-primary"%>
+     </div>
+<% end %>
+</div>

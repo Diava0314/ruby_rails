@@ -1,0 +1,21 @@
+<div class="main-container">
+
+ <h1 class="title">¡Mi lista de tareas funcional!</h1>
+
+ <p class="subtitle">Tienes un total de <%= @tasks.count %> tareas.</p>
+
+ <ul class="task-list">
+    <%@tasks.each do |task|%> 
+        <li class="task-item">
+        <%= link_to task.name, "/tasks/#{task.id}", class: "task-name"%>
+        <%= button_to "Borrar", "/tasks/#{task.id}", method: :delete, class:
+        "btn-delete" %>
+        <%= link_to "Editar", "/tasks/#{task.id}/edit", method: :get, class:
+        "btn-primary" %>
+        </li>
+    <%end%> 
+ </ul>
+ <div>
+  <%= link_to "Crear nueva tarea", "/tasks/new", class: "btn-primary" %>
+ </div>
+</div>
